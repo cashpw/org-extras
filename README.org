@@ -1,3 +1,35 @@
 #+title: org-extras
 
-Utility functions for =org-mode=.
+Utility functions for Org mode in GNU Emacs, with zero external package dependencies.
+
+* Requirements
+
+- GNU Emacs 30.1 or newer
+
+* Usage overview
+
+- Files and directories: list regular =.org= (and optional =.org_archive=) files in a directory (=org-extras-files-in-directory=) and locate existing archive files (=org-extras-files-archive-files=)
+- In-buffer options: read, check, and update buffer-level =#+OPTION:= keywords while preserving leading comments and file-level =:PROPERTIES:= drawers (=org-extras-get-inbuffer-option=, =org-extras-inbuffer-option-exists-p=, =org-extras-set-inbuffer-option=)
+- Headings, properties, tags, and priorities: set a property across all top-level headings (=org-extras-property-set-on-all-top-level-headings=), read non-inherited properties (=org-extras-get-property=), collect unique local buffer tags (=org-extras-get-all-tags-in-file=), read explicit priority cookies without default fallback (=org-extras-get-priority=), extract immediate body text under a heading (=org-extras-get-content-under-heading=), and read link descriptions at point (=org-extras-link-description-at-point=)
+- Daily headings: format, insert, and locate today's inactive timestamp heading with a =Created= property (=org-extras-heading-text-for-today=, =org-extras-insert-heading-for-today=, =org-extras-heading-marker-for-today=, =org-extras-set-created=)
+- Repeating schedules and overdue tasks: inspect repeating =SCHEDULED= timestamps (=org-extras-scheduled-to-repeat-p=, =org-extras-scheduled-to-repeat-daily-p=, =org-extras-scheduled-to-repeat-weekly-p=), test past or future schedules (=org-extras-scheduled-in-past-p=, =org-extras-scheduled-in-future-p=), and advance overdue repeating tasks from Org buffers or Org Agenda (=org-extras-reschedule-overdue-todo=, =org-extras-reschedule-overdue-todo-agenda=)
+
+Customize =org-extras-reschedule-todo-state= (default ="RESCHEDULE"=) to control the DONE keyword used when advancing overdue repeating tasks. When nil or absent from =org-done-keywords=, rescheduling falls back to the entry's default DONE keyword.
+
+* Development
+
+Run byte-compilation (warnings as errors), =checkdoc=, optional =package-lint=, and the ERT suite:
+
+#+begin_src sh
+make check
+#+end_src
+
+To also run against an external Org 10 checkout and =package-lint=:
+
+#+begin_src sh
+make check ORG_DIR=/path/to/org PACKAGE_LINT_DIR=/path/to/package-lint
+#+end_src
+
+* License
+
+GNU General Public License v3.0 or later. See [[file:LICENSE][LICENSE]].
